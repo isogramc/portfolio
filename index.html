@@ -412,6 +412,7 @@ const T = {
     gAgain: "Space or tap to try again", gScore: "Score", gBest: "Best",
     sending: "Sending…", sent: "Sent! I’ll reply within one working day.",
     fail: "That didn’t go through. Copy your message and email it to",
+    mailOpen: "Your email app should open with your message ready to send. If it doesn’t, copy your message and email it to",
     toDay: "Switch to day theme", toNight: "Switch to night theme"
   },
   nl: {
@@ -468,6 +469,7 @@ const T = {
     fName:"Je naam", fMail:"Je e-mailadres",
     sending:"Versturen…", sent:"Verstuurd! Ik reageer binnen één werkdag.",
     fail:"Dat is niet gelukt. Kopieer je bericht en mail het naar",
+    mailOpen:"Je e-mailapp opent nu met je bericht klaar om te versturen. Gebeurt dat niet? Kopieer je bericht en mail het naar",
     toDay:"Schakel naar dagthema", toNight:"Schakel naar nachtthema"
   }
 };
@@ -529,6 +531,13 @@ $("#brief").addEventListener("submit", async e => {
   e.preventDefault();
   const st = $("#status"), btn = $("#sendBtn"), f = e.target;
   const body = new URLSearchParams({ "form-name": "brief", "bot-field": f["bot-field"].value, name: $("#fName").value, email: $("#fMail").value, message: $("#msg").value });
+  if (!/netlify\.app$/.test(location.hostname)) {
+    /* Not on Netlify: Netlify Forms isn't available, so hand the message to the visitor's email app. */
+    const who = $("#fName").value + " <" + $("#fMail").value + ">";
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(T[lang].subj + " – " + $("#fName").value)}&body=${encodeURIComponent($("#msg").value + "\n\n" + who)}`;
+    st.className = "ok"; st.textContent = T[lang].mailOpen + " " + CONFIG.email;
+    return;
+  }
   btn.disabled = true; st.className = ""; st.textContent = T[lang].sending;
   try {
     const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
