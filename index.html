@@ -388,6 +388,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 /* ===== Edit these to make the site yours ===== */
 const CONFIG = {
   email: "theresa@isogramconsulting.com",
+  web3formsKey: "e3025c48-d2bf-4bc6-89ca-46dd801dd556",  /* Web3Forms access key: public by design, it only sends to your inbox */
   photo: "",               /* e.g. "trix.jpg" placed next to this file */
   links: {
     pianoLive: "https://piano-diary.netlify.app", pianoCode: "https://github.com/isogramc",
@@ -530,21 +531,22 @@ $("#msg").addEventListener("input", () => { edited = true; syncMail(); });
 $("#brief").addEventListener("submit", async e => {
   e.preventDefault();
   const st = $("#status"), btn = $("#sendBtn"), f = e.target;
-  const body = new URLSearchParams({ "form-name": "brief", "bot-field": f["bot-field"].value, name: $("#fName").value, email: $("#fMail").value, message: $("#msg").value });
-  if (!/netlify\.app$/.test(location.hostname)) {
-    /* Not on Netlify: Netlify Forms isn't available, so hand the message to the visitor's email app. */
-    const who = $("#fName").value + " <" + $("#fMail").value + ">";
-    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(T[lang].subj + " – " + $("#fName").value)}&body=${encodeURIComponent($("#msg").value + "\n\n" + who)}`;
-    st.className = "ok"; st.textContent = T[lang].mailOpen + " " + CONFIG.email;
-    return;
-  }
+  if (f["bot-field"].value) return; /* spam trap: real people never fill this in */
+  const name = $("#fName").value, email = $("#fMail").value, message = $("#msg").value;
   btn.disabled = true; st.className = ""; st.textContent = T[lang].sending;
   try {
-    const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
-    if (!r.ok) throw new Error(r.status);
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject: T[lang].subj + " – " + name, from_name: name, name, email, replyto: email, message })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.success) throw new Error(d.message || r.status);
     st.className = "ok"; st.textContent = T[lang].sent; f.reset(); edited = false; update();
   } catch {
-    st.className = "err"; st.textContent = T[lang].fail + " " + CONFIG.email;
+    /* Backup: hand the message to the visitor's email app so the enquiry isn't lost. */
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(T[lang].subj + " – " + name)}&body=${encodeURIComponent(message + "\n\n" + name + " <" + email + ">")}`;
+    st.className = "err"; st.textContent = T[lang].mailOpen + " " + CONFIG.email;
   }
   btn.disabled = false;
 });
