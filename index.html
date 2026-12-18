@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trix Mostert, freelance developer</title>
+<meta name="claude:search" content="A one-page portfolio website for a freelance full-stack web developer. It opens with a small endless-runner game where a pixel cat jumps over bugs with the space bar or a tap. Visitors see featured projects, how the developer works, and a small pixel-art dialog where they pick what they need built and get a ready-to-send project message. Bright sky-blue hero with a pixel cat, white sections, tomato-red contact band, English and Dutch toggle.">
+<meta name="description" content="Freelance full-stack developer. I build web apps, websites and browser games, from first idea to live product.">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8ecbff,#14284a);--bg:light-dark(#fff,#0f1626);--ink:light-dark(#141b2d,#eef2fb);--mute:light-dark(#4a5368,#aab3c8);--soft:light-dark(#eef5fd,#172036);--card:light-dark(#fff,#1b2540);--tom:light-dark(#e8432a,#ff6a4f);--sun:#ffc93c;--px:"Pixelify Sans",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--px);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.5vw,48px)}h3{font-size:26px}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:600 16px Onest,sans-serif;border:3px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 22px var(--px);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline}
+.lang{display:flex;border:3px solid var(--ink)}.lang button{font:700 14px var(--px);min-width:44px;min-height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
+.theme{width:46px;height:46px;border:3px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.theme svg{width:22px;height:22px;display:block}.theme:hover{background:var(--ink);color:var(--sky)}
+@media(max-width:640px){nav{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Trix Mostert</a>
+    <nav>
+      <a href="#work" data-t="nWork">Work</a>
+      <a href="#process" data-t="nProcess">How I work</a>
+      <a href="#about" data-t="nAbout">About</a>
+      <a href="#contact" data-t="nContact">Contact</a>
+    </nav>
+    <button type="button" class="theme" id="themeBtn" aria-label="Switch to night theme" title="Switch to night theme"><svg id="themeIcon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"></svg></button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--sky);border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(40px,5.6vw,64px);margin-bottom:22px}
+.hero p.lead{font-size:clamp(18px,1.6vw,20px);max-width:34em;margin:0 0 28px}
+.avail{display:inline-flex;align-items:center;gap:10px;font-weight:500;margin-bottom:22px;background:var(--bg);border:3px solid var(--ink);padding:6px 14px}
+.avail i{width:12px;height:12px;background:#2fbf5b;display:block}
+.ctas{display:flex;gap:16px;flex-wrap:wrap}
+.cloud{position:absolute;background:light-dark(#fff,#21375f);height:18px;opacity:.9}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;height:18px;bottom:18px}
+.cloud::before{left:18px;width:54px}.cloud::after{left:36px;width:18px;bottom:36px}
+.stage{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0}
+.cat{width:clamp(96px,11vw,150px);margin-right:-6px;margin-bottom:8px;z-index:1}
+.cat svg{display:block;width:100%;height:auto}
+.box{background:var(--card);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px 22px 22px;position:relative}
+.box::before{content:"";position:absolute;left:-16px;bottom:34px;width:12px;height:12px;background:var(--card);border:4px solid var(--ink);border-right:0;border-top:0}
+.box h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:4px}
+.box>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:3px solid var(--ink);font-size:15px;font-weight:500;background:var(--card);cursor:pointer}
+.opts input:checked+span{background:var(--sun);color:#141b2d}
+.opts input:focus-visible+span{outline:3px solid var(--tom);outline-offset:2px}
+textarea{width:100%;font:16px/1.5 Onest,sans-serif;color:var(--ink);background:var(--soft);border:3px solid var(--ink);padding:10px 12px;min-height:120px;resize:vertical}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.send small{color:var(--mute);font-size:14px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:14px}
+.who label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.who input{font:16px Onest,sans-serif;color:var(--ink);background:var(--soft);border:3px solid var(--ink);min-height:44px;padding:0 12px}
+#status{margin:12px 0 0;font-weight:600;font-size:15px}#status:empty{display:none}
+#status.ok{background:#2fbf5b;color:#0b2914;padding:10px 12px;border:3px solid var(--ink)}
+#status.err{background:var(--sun);color:#141b2d;padding:10px 12px;border:3px solid var(--ink)}
+.runbox{max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,40px) 0;position:relative;z-index:1}
+#run{display:block;width:100%;height:170px;cursor:pointer;touch-action:manipulation}
+#run:focus-visible{outline:3px solid var(--tom);outline-offset:4px}
+.hero .runbox+.wrap{padding-top:clamp(28px,4vw,48px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stage{grid-template-columns:minmax(0,1fr)}.cat{width:90px;margin:0 0 -4px 12px}.box::before{display:none}}
+</style>
+<section class="hero" id="top">
+  <div class="cloud" style="width:90px;top:12%;left:46%"></div>
+  <div class="cloud" style="width:120px;top:70%;left:-30px"></div>
+  <div class="cloud" style="width:90px;top:8%;right:4%"></div>
+  <div class="runbox">
+    <canvas id="run" tabindex="0" role="img" aria-label="Mini game: a pixel cat jumps over bugs. Press space or tap to jump."></canvas>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="avail"><i></i><span data-t="avail">Taking on new projects from January 2027</span></div>
+      <h1 data-t="h1">I build web apps and games people enjoy using.</h1>
+      <p class="lead" data-t="lead">I’m Trix, a freelance full-stack developer. Bring me an idea, a spreadsheet you’ve outgrown or a site that needs to do more. I’ll turn it into a working product you can show your customers.</p>
+      <div class="ctas">
+        <a class="btn" href="#brief" data-t="cta1">Plan your project</a>
+        <a class="btn alt" href="#work" data-t="cta2">See my work</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cat" id="heroCat" aria-hidden="true"></div>
+      <form class="box" id="brief" name="brief" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="briefTitle">
+        <input type="hidden" name="form-name" value="brief">
+        <p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <h2 id="briefTitle" data-t="bTitle">What should we build?</h2>
+        <p data-t="bSub">Pick a few answers. I’ll write the first message for you.</p>
+        <fieldset><legend data-t="q1">I need</legend><div class="opts" id="o-what"></div></fieldset>
+        <fieldset><legend data-t="q2">Ready to start</legend><div class="opts" id="o-when"></div></fieldset>
+        <fieldset><legend data-t="q3">Budget</legend><div class="opts" id="o-budget"></div></fieldset>
+        <div class="who">
+          <label><span data-t="fName">Your name</span><input name="name" id="fName" autocomplete="name" required></label>
+          <label><span data-t="fMail">Your email</span><input name="email" id="fMail" type="email" autocomplete="email" required></label>
+        </div>
+        <label for="msg" style="font-weight:700;font-size:15px;display:block;margin-bottom:8px" data-t="q4">Your message (edit anything)</label>
+        <textarea id="msg" name="message" required></textarea>
+        <div class="send">
+          <button class="btn" type="submit" id="sendBtn" data-t="send">Send to Trix</button>
+          <button class="btn alt" type="button" id="copyBtn" data-t="copy">Copy message</button>
+          <small><span data-t="orTo">or email</span> <a class="emailText" id="mailSmall" href="#"></a></small>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{padding-block:clamp(56px,8vw,104px)}
+.work>.wrap>p{color:var(--mute);max-width:36em;margin:12px 0 48px}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(56px,7vw,88px)}
+.proj:nth-of-type(even) .shot{order:2}
+.shot{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);aspect-ratio:4/3;position:relative;overflow:hidden}
+.proj h3{font-size:clamp(28px,3vw,38px);margin-bottom:12px}
+.proj p{margin:0 0 14px;max-width:34em}
+.proj dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:18px 0 22px;font-size:15px}
+.proj dt{font-weight:700}.proj dd{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:2px solid var(--ink);padding:2px 10px;font-size:14px;font-weight:500}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .shot{order:0}}
+/* Piano Diary illustration */
+.pd{background:#fff4e6;color:#2b2230;display:grid;grid-template-rows:auto 1fr auto}
+.pd .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:3px solid #2b2230;font:700 18px var(--px)}
+.pd .bar span{font:500 13px Onest,sans-serif;background:#2b2230;color:#fff4e6;padding:3px 10px}
+.pd ul{list-style:none;margin:0;padding:10px 16px;display:grid;gap:8px;align-content:start}
+.pd li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid #2b2230;padding:6px 10px;font-size:14px}
+.pd li b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd li small{color:#6b5d70}
+.pd .play{width:34px;height:34px;background:#e8432a;display:grid;place-items:center}
+.pd .play::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.wave{display:flex;gap:2px;align-items:center;height:22px}.wave i{width:3px;background:#2b2230;display:block}
+.keys{display:flex;height:64px;border-top:3px solid #2b2230;position:relative;background:#fff}
+.keys i{flex:1;border-right:2px solid #2b2230}
+.keys b{position:absolute;top:0;width:4.2%;height:58%;background:#2b2230}
+/* PixelCat illustration */
+.pc{background:linear-gradient(#1d2350 0 70%,#2a3170 70%);}
+.pc svg{position:absolute;inset:0;width:100%;height:100%}
+.pc .hud{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;font:700 18px var(--px);color:#fff}
+.pc .badge{position:absolute;right:14px;bottom:14px;background:var(--sun);color:#141b2d;font:700 15px var(--px);padding:6px 12px;border:3px solid #141b2d}
+/* Saffron & Salt illustration */
+.ss{background:#f1f4ee;color:#18352b;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6%;padding:7% 7% 7% 8%}
+.ss .nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid #d3dcd3;font:800 14px Onest,sans-serif;letter-spacing:-.01em}
+.ss .nav i{width:16px;height:16px;border-radius:50%;background:#18352b;box-shadow:inset 0 0 0 3px #18352b,inset 0 0 0 6px #f2b21b}
+.ss .nav span{margin-left:auto;background:#18352b;color:#f1f4ee;font:600 11px Onest,sans-serif;padding:3px 9px;border-radius:99px}
+.ss h4{margin:18px 0 0;font:800 clamp(22px,3.1vw,34px)/.92 Onest,sans-serif;letter-spacing:-.04em}
+.ss .step{margin-top:12px;background:#18352b;color:#f1f4ee;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.35}
+.ss .step b{display:block;font:800 30px/1 Onest,sans-serif;color:#f2b21b}
+.ss .step em{display:inline-block;margin-top:6px;font-style:normal;font-weight:700;background:#f2b21b;color:#18352b;padding:2px 8px;border-radius:99px}
+.ss .plate{aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 14px 24px -14px rgba(24,53,43,.6);padding:7%;margin-top:14px}
+.ss .plate div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 38%,#f6d27a 0 9%,transparent 10%),radial-gradient(circle at 62% 55%,#e8a23a 0 11%,transparent 12%),radial-gradient(circle at 44% 66%,#f3c55a 0 10%,transparent 11%),radial-gradient(circle at 66% 32%,#7a9b4a 0 6%,transparent 7%),radial-gradient(circle at 30% 58%,#5f8a3e 0 5%,transparent 6%),radial-gradient(circle,#c9772f 0 60%,#a85d22 61%)}
+/* Misprint illustration */
+.mp{background:#f4efe6;color:#161616}
+.mp .mq{position:absolute;top:0;left:0;right:0;background:#2338e0;color:#f4efe6;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.05em;padding:8px 12px;white-space:nowrap;overflow:hidden}
+.mp h4{position:absolute;left:7%;top:15%;width:52%;margin:0;font:800 clamp(20px,2.7vw,32px)/.92 Onest,sans-serif;letter-spacing:-.04em;text-shadow:3px 3px 0 #ff4f8b}
+.mp .k{position:absolute;bottom:9%;width:24%;height:42%;border:2px solid #161616;box-shadow:4px 4px 0 #161616;overflow:hidden}
+.mp .k1{left:8%;background:#2338e0;transform:rotate(-3deg)}
+.mp .k1::before{content:"";position:absolute;left:18%;top:24%;width:64%;aspect-ratio:1;border-radius:50%;background:#ff4f8b}
+.mp .k2{left:38%;background:#ff4f8b;transform:rotate(2deg)}
+.mp .k2::before,.mp .k2::after{content:"";position:absolute;bottom:0;background:#2338e0}
+.mp .k2::before{left:16%;width:26%;height:55%}.mp .k2::after{left:54%;width:22%;height:78%}
+.mp .k3{left:68%;background:#161616;transform:rotate(-1.5deg);box-shadow:4px 4px 0 #ff4f8b}
+.mp .k3::before{content:"";position:absolute;left:22%;top:34%;width:46%;height:36%;background:#f4efe6;border-radius:3px 3px 10px 10px}
+.mp .k em{position:absolute;top:6px;right:6px;z-index:1;font:700 9px/1 ui-monospace,Menlo,monospace;font-style:normal;text-transform:uppercase;background:#2338e0;color:#f4efe6;padding:3px 5px}
+.mp .k1 em{background:#161616}
+.mp .stk{position:absolute;right:7%;top:15%;width:72px;height:72px;border-radius:50%;background:#ff4f8b;border:2px solid #161616;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:700 10px/1.2 ui-monospace,Menlo,monospace}
+</style>
+<section class="work" id="work">
+  <div class="wrap">
+    <h2 data-t="wTitle">Things I’ve built</h2>
+    <p data-t="wSub">Products I designed, built and shipped, from the database to the last pixel.</p>
+
+    <article class="proj">
+      <div class="shot pd" aria-label="Illustration of the Piano Diary app" role="img">
+        <div class="bar">Piano Diary <span data-t="pdWeek">This week</span></div>
+        <ul id="clips"></ul>
+        <div class="keys" id="keys"></div>
+      </div>
+      <div>
+        <h3>Piano Diary</h3>
+        <p data-t="pdP1">A practice diary for piano learners. Record a short clip of what you’re working on, add a note, and listen back weeks later to hear how far you’ve come.</p>
+        <dl>
+          <dt data-t="did">What I did</dt><dd data-t="pdDid">Product design, front end, database and sign-in, hosting</dd>
+          <dt data-t="stack">Built with</dt><dd><ul class="chips"><li>React</li><li>Vite</li><li>Supabase</li><li>Netlify</li></ul></dd>
+        </dl>
+        <div class="links">
+          <a class="btn" href="#" data-link="pianoLive" data-t="live">Try it live</a>
+          <a class="btn alt" href="#" data-link="pianoCode" data-t="code">Read the code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="shot pc" role="img" aria-label="Illustration of the PixelCat game">
+        <svg id="game" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"></svg>
+        <div class="hud"><span>PixelCat</span><span>★ 0120</span></div>
+        <div class="badge" data-t="pcBadge">Coming to Google Play</div>
+      </div>
+      <div>
+        <h3>PixelCat</h3>
+        <p data-t="pcP1">A pixel-art platform game: help PixelCat escape the chef’s chaotic kitchen, dodging flying obstacles and grabbing treats. It runs in any browser, and I’m now packaging it as an Android app for its first Google Play release.</p>
+        <dl>
+          <dt data-t="did">What I did</dt><dd data-t="pcDid">Game design, pixel art, game logic, Android packaging and store listing</dd>
+          <dt data-t="stack">Built with</dt><dd><ul class="chips"><li>JavaScript</li><li>HTML5</li><li>Android</li></ul></dd>
+        </dl>
+        <div class="links">
+          <a class="btn" href="#" data-link="catLive" data-t="play">Play in your browser</a>
+          <a class="btn alt" href="#" data-link="catCode" data-t="code">Read the code</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="shot ss" role="img" aria-label="Illustration of the Saffron &amp; Salt recipe site">
+        <div class="nav"><i></i>Saffron &amp; Salt<span>Join free</span></div>
+        <div>
+          <h4>Cook what Noa cooks.</h4>
+          <div class="step"><b>3</b><span data-t="ssStep">Leave the gnocchi alone until golden.</span><br><em>3:42</em></div>
+        </div>
+        <div class="plate"><div></div></div>
+      </div>
+      <div>
+        <h3>Saffron &amp; Salt</h3>
+        <p data-t="ssP1">A recipe site for an online chef. Followers save recipes to their own cookbook, scale servings, and cook along one step at a time with built-in timers. They can plan their week and get a shopping list sorted by supermarket aisle. A random recipe from the web saves into their cookbook in one tap. Visitors can join the chef’s weekly recipe newsletter straight from the site, confirming by email.</p>
+        <dl>
+          <dt data-t="did">What I did</dt><dd data-t="ssDid">Redesign, sign-up and password reset, cook mode, meal planner and shopping list, mailing list, hosting</dd>
+          <dt data-t="stack">Built with</dt><dd><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind</li><li>Supabase</li><li>MailerLite</li><li>Netlify</li></ul></dd>
+        </dl>
+        <div class="links">
+          <a class="btn" href="#" data-link="saffronLive" data-t="live">Try it live</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="shot mp" role="img" aria-label="Illustration of the Misprint Shopify theme">
+        <div class="mq">NEW DROP FRIDAY ✺ HAND-PULLED PRINTS ✺ SMALL-BATCH CERAMICS ✺ NEW DROP FRIDAY</div>
+        <h4>Made by hand. Sold by the maker.</h4>
+        <div class="stk">ONLY<br>4 LEFT</div>
+        <span class="k k1"><em>1 of 1</em></span>
+        <span class="k k2"><em>4 left</em></span>
+        <span class="k k3"><em>Ed. of 30</em></span>
+      </div>
+      <div>
+        <h3>Misprint</h3>
+        <p data-t="mpP1">A Shopify theme for artists and makers, styled like a two-colour risograph print. Stamps show buyers how rare each piece is, a countdown builds excitement for the next drop, and makers can add a personal note to every piece. Sellers set it all up in Shopify’s theme editor, without code.</p>
+        <dl>
+          <dt data-t="did">What I did</dt><dd data-t="mpDid">Visual design, theme development, cart and search, documentation, Gumroad listing</dd>
+          <dt data-t="stack">Built with</dt><dd><ul class="chips"><li>Shopify</li><li>Liquid</li><li>JavaScript</li><li>CSS</li></ul></dd>
+        </dl>
+        <div class="links">
+          <a class="btn" href="#" data-link="misprintBuy" data-t="mpBuy">Get the theme on Gumroad</a>
+        </div>
+      </div>
+    </article>
+    <p class="note" data-t="illus">Project pictures are illustrations. Live links open the real thing.</p>
+  </div>
+</section>
+
+<style>
+.services{background:var(--soft);border-block:3px solid var(--ink);padding-block:clamp(56px,8vw,96px)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;margin-top:36px;border:3px solid var(--ink);background:var(--card)}
+.svc div{padding:24px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);margin:0 -3px -3px 0}
+.svc h3{font-size:22px;margin-bottom:8px}.svc p{margin:0;color:var(--mute);font-size:16px}
+.svc svg{width:40px;height:40px;margin-bottom:12px;display:block}
+@media(min-width:1000px){.svc{grid-template-columns:repeat(5,minmax(0,1fr))}.svc div{padding:22px 20px}.svc h3{font-size:20px}}
+</style>
+<section class="services">
+  <div class="wrap">
+    <h2 data-t="sTitle">What I can build for you</h2>
+    <div class="svc" id="svc">
+      <div><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M0 1h8v6H0z"/><path fill="var(--sky)" d="M1 3h6v3H1z"/><path fill="var(--tom)" d="M1 2h1v1H1z"/></svg><h3 data-t="s1h">Web apps</h3><p data-t="s1p">Booking tools, dashboards, customer portals. Anything with accounts, data and a login.</p></div>
+      <div><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h6v8H1z"/><path fill="var(--sun)" d="M2 1h4v5H2z"/><path fill="var(--bg)" d="M3 7h2v1H3z"/></svg><h3 data-t="s2h">Business websites</h3><p data-t="s2p">Fast, mobile-friendly sites you can update yourself, built to bring in enquiries and grow your mailing list.</p></div>
+      <div><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M0 2h8v5H0z"/><path fill="var(--tom)" d="M1 3h1v1H1zM2 4h1v1H2zM1 5h1v1H1zM0 4h1v1H0z"/><path fill="var(--sun)" d="M6 3h1v1H6zM5 5h1v1H5z"/></svg><h3 data-t="s3h">Games and interactive</h3><p data-t="s3p">Browser games, quizzes and playful marketing pieces that people share.</p></div>
+      <div><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M0 1h3v3H0zM5 4h3v3H5zM3 2h3v1H3zM5 2h1v2H5z"/><path fill="var(--sun)" d="M1 2h1v1H1z"/><path fill="var(--tom)" d="M6 5h1v1H6z"/></svg><h3 data-t="s4h">Connecting your tools</h3><p data-t="s4p">APIs and automations that move data between the systems you already pay for, like sending website sign-ups straight to MailerLite.</p></div>
+      <div><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M1 2h6v6H1z"/><path fill="var(--bg)" d="M2 3h4v4H2z"/><path fill="currentColor" d="M3 0h2v1H3zM2 1h1v2H2zM5 1h1v2H5z"/><path fill="var(--tom)" d="M3 4h2v2H3z"/></svg><h3 data-t="s5h">Shopify stores and themes</h3><p data-t="s5p">Custom Shopify themes and store setups that look like your brand, not a template, and that you can still edit yourself.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.process{padding-block:clamp(56px,8vw,104px)}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:26px;left:26px;right:26px;height:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px)}
+.steps li{position:relative}
+.steps .n{width:56px;height:56px;display:grid;place-items:center;font:700 26px var(--px);background:var(--sun);color:#141b2d;border:3px solid var(--ink);margin-bottom:16px}
+.steps li:last-child .n{background:var(--tom);color:#fff}
+.steps h3{font-size:22px;margin-bottom:6px}.steps p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{top:26px;bottom:26px;left:26px;right:auto;width:4px;height:auto;background:repeating-linear-gradient(var(--ink) 0 8px,transparent 8px 16px)}.steps li{padding-left:76px}.steps .n{position:absolute;left:0;top:0}}
+</style>
+<section class="process" id="process">
+  <div class="wrap">
+    <h2 data-t="pTitle">How a project with me goes</h2>
+    <ol class="steps">
+      <li><div class="n">1</div><h3 data-t="p1h">Free intro call</h3><p data-t="p1p">30 minutes to talk through your idea, your users and what “done” looks like.</p></li>
+      <li><div class="n">2</div><h3 data-t="p2h">A clear quote</h3><p data-t="p2p">Within two working days: scope, fixed price and timeline, in writing. No surprises.</p></li>
+      <li><div class="n">3</div><h3 data-t="p3h">Weekly demos</h3><p data-t="p3p">You get a live link from week one and see real progress every week.</p></li>
+      <li><div class="n">4</div><h3 data-t="p4h">Launch and handover</h3><p data-t="p4p">I put it live, hand over the code and accounts, and fix any bugs free for 30 days.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.about{background:var(--soft);border-top:3px solid var(--ink);padding-block:clamp(56px,8vw,96px)}
+.about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.photo{width:clamp(140px,18vw,220px);aspect-ratio:1;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--sky);display:grid;place-items:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo svg{width:62%}
+.about p{max-width:36em;margin:16px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:24px;padding:0;list-style:none;font-size:16px}
+.facts b{display:block;font:700 15px var(--px)}
+@media(max-width:640px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="photo" id="photo"></div>
+    <div>
+      <h2 data-t="aTitle">Hi, I’m Trix</h2>
+      <p data-t="a1">I trained as a full-stack developer at Ironhack and have been building and shipping my own products since. I like the whole journey: figuring out what people actually need, designing it, writing the code and getting it live.</p>
+      <p data-t="a2">You’ll work with me directly, not with an agency. I explain things without jargon, tell you early if something will take longer, and write code the next developer can understand.</p>
+      <ul class="facts">
+        <li><b data-t="fLang">Languages</b><span data-t="fLangV">Dutch and English</span></li>
+        <li><b data-t="fWhere">Works</b><span data-t="fWhereV">Remote, in your time zone</span></li>
+        <li><b data-t="fStack">Main tools</b>React, Node.js, Express, Supabase, MongoDB</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--tom);color:#fff;border-top:3px solid var(--ink);padding-block:clamp(56px,8vw,104px)}
+.contact h2{font-size:clamp(36px,5.5vw,64px);max-width:14em}
+.contact p{font-size:19px;max-width:32em;margin:18px 0 28px}
+.contact .btn{background:#fff;color:#141b2d;border-color:#141b2d;box-shadow:4px 4px 0 #141b2d}
+.contact .btn.alt{background:transparent;color:#fff;border-color:#fff;box-shadow:4px 4px 0 #141b2d}
+.mail{font:700 clamp(22px,3vw,32px) var(--px);color:#fff;display:inline-block;margin-bottom:28px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:20px}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 data-t="cTitle">Got an idea? Let’s talk it through.</h2>
+    <p data-t="cP">Tell me what you’re planning. I reply within one working day, and the first call is free.</p>
+    <a class="mail emailText" id="mailBig" href="#"></a>
+    <div class="row">
+      <a class="btn" href="#brief" data-t="cta1">Plan your project</a>
+      <a class="btn alt" href="#" data-link="github">GitHub</a>    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Trix Mostert</span><span data-t="foot">Designed and built by me, by hand.</span></div></footer>
+
+<script>
+{
+/* ===== Edit these to make the site yours ===== */
+const CONFIG = {
+  email: "theresa@isogramconsulting.com",
+  photo: "",               /* e.g. "trix.jpg" placed next to this file */
+  links: {
+    pianoLive: "https://piano-diary.netlify.app", pianoCode: "https://github.com/isogramc",
+    catLive: "https://isogramc.github.io/pixelcat/", catCode: "https://github.com/isogramc/pixelcat",
+    saffronLive: "https://saffron-nd-salt.netlify.app",
+    misprintBuy: "https://moosie1.gumroad.com/l/misprint",
+    github: "https://github.com/isogramc"
+  }
+};
+
+const T = {
+  en: {
+    what: ["A website","A web app","A game","A mailing list or newsletter","Connect my tools","Not sure yet"],
+    when: ["As soon as possible","In 1–3 months","Just exploring"],
+    budget: ["Under €2,500","€2,500–€7,500","Over €7,500","Not sure"],
+    hello: "Hi Trix,", intro: "I found your portfolio and I’d like to talk about a project.",
+    need: "What I need: ", start: "When: ", bud: "Budget: ",
+    about: "About the project: (a few sentences about your idea, your business and who will use it)",
+    bye: "Thanks!", subj: "New project enquiry", copied: "Copied",
+    gStart: "Press space or tap to help the cat dodge the bugs",
+    gOver: "Squashed by a bug! I fix them for a living, I promise.",
+    gAgain: "Space or tap to try again", gScore: "Score", gBest: "Best",
+    sending: "Sending…", sent: "Sent! I’ll reply within one working day.",
+    fail: "That didn’t go through. Copy your message and email it to",
+    toDay: "Switch to day theme", toNight: "Switch to night theme"
+  },
+  nl: {
+    nWork:"Werk", nProcess:"Werkwijze", nAbout:"Over mij", nContact:"Contact",
+    avail:"Beschikbaar voor nieuwe projecten vanaf januari 2027",
+    h1:"Ik bouw webapps en games die mensen graag gebruiken.",
+    lead:"Ik ben Trix, freelance full-stack developer. Kom met een idee, een spreadsheet waar je uit bent gegroeid of een website die meer moet kunnen. Ik maak er een werkend product van dat je aan je klanten kunt laten zien.",
+    cta1:"Plan je project", cta2:"Bekijk mijn werk",
+    bTitle:"Wat gaan we bouwen?", bSub:"Kies een paar antwoorden. Ik schrijf het eerste bericht voor je.",
+    q1:"Ik zoek", q2:"Starten", q3:"Budget", q4:"Je bericht (pas gerust aan)",
+    send:"Stuur naar Trix", copy:"Kopieer bericht", orTo:"of mail",
+    wTitle:"Wat ik heb gebouwd", wSub:"Producten die ik heb ontworpen, gebouwd en gelanceerd, van database tot de laatste pixel.",
+    pdWeek:"Deze week",
+    pdP1:"Een oefendagboek voor pianoleerlingen. Neem een kort fragment op van waar je aan werkt, schrijf er een notitie bij en luister weken later terug hoeveel je bent gegroeid.",
+    did:"Wat ik deed", stack:"Gebouwd met", pdDid:"Productontwerp, front-end, database en inloggen, hosting",
+    live:"Probeer het live", code:"Bekijk de code", play:"Speel in je browser",
+    pcBadge:"Binnenkort in Google Play",
+    pcP1:"Een pixel-art platformgame: help PixelCat ontsnappen uit de chaotische keuken van de chef, ontwijk rondvliegende obstakels en pak de lekkernijen. Hij werkt in elke browser en ik maak er nu een Android-app van voor de eerste release in Google Play.",
+    pcDid:"Gameontwerp, pixel art, spellogica, Android-app en storevermelding",
+    ssStep:"Laat de gnocchi met rust tot ze goudbruin zijn.",
+    ssP1:"Een receptensite voor een online chef. Volgers bewaren recepten in hun eigen kookboek, passen het aantal porties aan en koken stap voor stap mee met ingebouwde timers. Ze plannen hun week en krijgen een boodschappenlijst, gesorteerd per supermarktafdeling. Een willekeurig recept van internet zetten ze met één tik in hun kookboek. Bezoekers schrijven zich direct op de site in voor de wekelijkse receptennieuwsbrief van de chef en bevestigen dat per e-mail.",
+    ssDid:"Herontwerp, registreren en wachtwoordherstel, kookmodus, weekmenu en boodschappenlijst, mailinglijst, hosting",
+    mpP1:"Een Shopify-thema voor kunstenaars en makers, in de stijl van een tweekleurige risoprint. Stempels laten kopers zien hoe zeldzaam elk stuk is, een aftelklok bouwt spanning op voor de volgende release en makers zetten bij elk stuk een persoonlijke notitie. Verkopers stellen alles zelf in via de thema-editor van Shopify, zonder code.",
+    mpDid:"Visueel ontwerp, thema-ontwikkeling, winkelwagen en zoeken, documentatie, verkooppagina op Gumroad",
+    mpBuy:"Bekijk het thema op Gumroad",
+    illus:"De projectafbeeldingen zijn illustraties. De live links openen het echte werk.",
+    sTitle:"Wat ik voor je kan bouwen",
+    s1h:"Webapps", s1p:"Boekingssystemen, dashboards, klantportalen. Alles met accounts, data en een login.",
+    s2h:"Bedrijfswebsites", s2p:"Snelle, mobielvriendelijke sites die je zelf kunt bijwerken en die aanvragen en abonnees voor je mailinglijst opleveren.",
+    s3h:"Games en interactief", s3p:"Browsergames, quizzen en speelse marketing die mensen graag delen.",
+    s4h:"Je systemen koppelen", s4p:"API’s en automatiseringen die data uitwisselen tussen de tools die je al gebruikt, zoals inschrijvingen van je website direct naar MailerLite.",
+    s5h:"Shopify-winkels en thema’s", s5p:"Eigen Shopify-thema’s en winkelinrichtingen die eruitzien als jouw merk, niet als een sjabloon, en die je zelf kunt blijven aanpassen.",
+    pTitle:"Zo verloopt een project",
+    p1h:"Gratis kennismaking", p1p:"30 minuten om je idee, je gebruikers en het eindresultaat door te nemen.",
+    p2h:"Een heldere offerte", p2p:"Binnen twee werkdagen: scope, vaste prijs en planning, op papier. Geen verrassingen.",
+    p3h:"Elke week een demo", p3p:"Vanaf week één krijg je een live link en zie je elke week echte voortgang.",
+    p4h:"Lancering en overdracht", p4p:"Ik zet het live, draag code en accounts over en los 30 dagen lang gratis bugs op.",
+    aTitle:"Hoi, ik ben Trix",
+    a1:"Ik heb de full-stack opleiding bij Ironhack gevolgd en bouw en lanceer sindsdien mijn eigen producten. Ik vind het hele traject leuk: uitzoeken wat mensen echt nodig hebben, het ontwerpen, de code schrijven en het live zetten.",
+    a2:"Je werkt direct met mij, niet met een bureau. Ik leg dingen uit zonder jargon, zeg het op tijd als iets langer duurt en schrijf code die de volgende developer kan begrijpen.",
+    fLang:"Talen", fLangV:"Nederlands en Engels", fWhere:"Werkt", fWhereV:"Op afstand, in jouw tijdzone", fStack:"Belangrijkste tools",
+    cTitle:"Een idee? Laten we het bespreken.", cP:"Vertel me wat je van plan bent. Ik reageer binnen één werkdag en het eerste gesprek is gratis.",
+    foot:"Zelf ontworpen en met de hand gebouwd.",
+    what:["Een website","Een webapp","Een game","Een mailinglijst of nieuwsbrief","Systemen koppelen","Weet ik nog niet"],
+    when:["Zo snel mogelijk","Over 1–3 maanden","Ik oriënteer me"],
+    budget:["Onder €2.500","€2.500–€7.500","Boven €7.500","Weet ik niet"],
+    hello:"Hoi Trix,", intro:"Ik zag je portfolio en wil graag een project met je bespreken.",
+    need:"Wat ik zoek: ", start:"Wanneer: ", bud:"Budget: ",
+    about:"Over het project: (een paar zinnen over je idee, je bedrijf en wie het gaat gebruiken)",
+    bye:"Groet,", subj:"Nieuwe projectaanvraag", copied:"Gekopieerd",
+    gStart:"Druk op spatie of tik om de kat de bugs te laten ontwijken",
+    gOver:"Geplet door een bug! Ik los ze echt beter op, beloofd.",
+    gAgain:"Spatie of tik om opnieuw te proberen", gScore:"Score", gBest:"Record",
+    fName:"Je naam", fMail:"Je e-mailadres",
+    sending:"Versturen…", sent:"Verstuurd! Ik reageer binnen één werkdag.",
+    fail:"Dat is niet gelukt. Kopieer je bericht en mail het naar",
+    toDay:"Schakel naar dagthema", toNight:"Schakel naar nachtthema"
+  }
+};
+const EN = {}; document.querySelectorAll("[data-t]").forEach(e => { EN[e.dataset.t] = e.textContent; });
+let lang = "en", edited = false;
+const $ = s => document.querySelector(s);
+
+/* pixel sprites */
+const CAT = ["..k.........k...",".kok.......kok..",".kpokkkkkkkopk..",".kooooooooooook.",".kooooooooooook.",".koeeooooooeeok.",".koeeooooooeeok.",".kowwwwppwwwwok.","..kowwwwwwwwok.k","..kkoooooooookok",".kooowwwwwwoookk",".kooowwwwwwoook.",".kooowwwwwwoook.",".kwwkkkkkkkkwwk."];
+const PAL = {k:"#141b2d",o:"#f39a2b",p:"#ff8fa3",e:"#1e6b52",w:"#fff7ec"};
+const rects = (map, ox=0, oy=0, s=1) => map.map((r,y)=>[...r].map((c,x)=>PAL[c]?`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${PAL[c]}"/>`:"").join("")).join("");
+$("#heroCat").innerHTML = `<svg viewBox="0 0 16 14" shape-rendering="crispEdges">${rects(CAT)}</svg>`;
+$("#photo").innerHTML = CONFIG.photo ? `<img src="${CONFIG.photo}" alt="Trix Mostert">` : `<svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-label="Photo placeholder">${rects(CAT)}</svg>`;
+
+/* game scene */
+let g = "";
+[[12,14],[40,8],[70,20],[100,10],[134,16],[150,30],[24,34],[88,36]].forEach(([x,y])=>g+=`<rect x="${x}" y="${y}" width="1.5" height="1.5" fill="#fff" opacity=".8"/>`);
+for(let x=0;x<160;x+=8){g+=`<rect x="${x}" y="100" width="8" height="20" fill="#6b3f2a"/><rect x="${x}" y="100" width="8" height="4" fill="#4cc46b"/><rect x="${x+2}" y="108" width="2" height="2" fill="#4f2e1f"/>`}
+[[58,76,32],[104,58,40]].forEach(([x,y,w])=>{g+=`<rect x="${x}" y="${y}" width="${w}" height="6" fill="#ffc93c"/><rect x="${x}" y="${y+6}" width="${w}" height="2" fill="#c98f12"/>`});
+[[68,66],[76,66],[116,48],[124,48],[132,48]].forEach(([x,y])=>g+=`<rect x="${x}" y="${y}" width="4" height="4" fill="#ffe27a"/><rect x="${x+1}" y="${y+1}" width="2" height="2" fill="#f5b400"/>`);
+g += rects(CAT, 22, 72, 2);
+$("#game").innerHTML = g;
+
+/* piano diary mock */
+const CLIPS = [["Clair de Lune","bars 1–8","0:42"],["C major scale","hands together","0:18"],["Für Elise","first page","1:05"]];
+const wave = n => Array.from({length:n},(_, i)=>`<i style="height:${30+Math.round(60*Math.abs(Math.sin(i*1.7+n)))}%"></i>`).join("");
+$("#clips").innerHTML = CLIPS.map(([t,s,d],i)=>`<li><span class="play"></span><span><b>${t}</b><small>${s}</small></span><span class="wave">${wave(10+i*2)}</span></li>`).join("");
+$("#keys").innerHTML = Array(14).fill("<i></i>").join("") + [1,2,4,5,6,8,9,11,12,13].map(k=>`<b style="left:calc(${k*100/14}% - 2.1%)"></b>`).join("");
+
+/* links + email */
+document.querySelectorAll("[data-link]").forEach(a => { a.href = CONFIG.links[a.dataset.link] || "#"; });
+document.querySelectorAll(".emailText").forEach(e => { e.textContent = CONFIG.email; });
+$("#mailBig").href = "mailto:" + CONFIG.email;
+
+/* brief builder */
+const groups = ["what","when","budget"];
+function renderOpts(){
+  groups.forEach(gr => {
+    const box = $("#o-"+gr), prev = [...box.querySelectorAll("input:checked")].map(i=>+i.value);
+    const multi = gr === "what";
+    box.innerHTML = T[lang][gr].map((txt,i)=>`<label><input type="${multi?"checkbox":"radio"}" name="${gr}" value="${i}" ${prev.includes(i)?"checked":""}><span>${txt}</span></label>`).join("");
+  });
+}
+function compose(){
+  const L = T[lang], pick = gr => [...document.querySelectorAll(`#o-${gr} input:checked`)].map(i=>L[gr][+i.value]);
+  const lines = [L.hello, "", L.intro, ""];
+  const w = pick("what"), s = pick("when"), b = pick("budget");
+  if (w.length) lines.push(L.need + w.join(", "));
+  if (s.length) lines.push(L.start + s[0]);
+  if (b.length) lines.push(L.bud + b[0]);
+  lines.push("", L.about, "", L.bye);
+  return lines.join("\n");
+}
+function update(){ if (!edited) $("#msg").value = compose(); syncMail(); }
+function syncMail(){ $("#mailSmall").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(T[lang].subj)}&body=${encodeURIComponent($("#msg").value)}`; }
+$("#brief").addEventListener("change", e => { if (["what","when","budget"].includes(e.target.name)) { edited = false; update(); } });
+$("#msg").addEventListener("input", () => { edited = true; syncMail(); });
+$("#brief").addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("#status"), btn = $("#sendBtn"), f = e.target;
+  const body = new URLSearchParams({ "form-name": "brief", "bot-field": f["bot-field"].value, name: $("#fName").value, email: $("#fMail").value, message: $("#msg").value });
+  btn.disabled = true; st.className = ""; st.textContent = T[lang].sending;
+  try {
+    const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
+    if (!r.ok) throw new Error(r.status);
+    st.className = "ok"; st.textContent = T[lang].sent; f.reset(); edited = false; update();
+  } catch {
+    st.className = "err"; st.textContent = T[lang].fail + " " + CONFIG.email;
+  }
+  btn.disabled = false;
+});
+$("#copyBtn").addEventListener("click", async () => {
+  const b = $("#copyBtn");
+  try { await navigator.clipboard.writeText($("#msg").value); b.textContent = T[lang].copied; }
+  catch { $("#msg").select(); }
+  setTimeout(()=>{ b.textContent = lang==="nl" ? T.nl.copy : EN.copy; }, 1600);
+});
+
+/* runner game: the cat jumps over bugs */
+PAL.r = "#e8432a";
+const BUG = ["...k..k...","....kk....","..kkkkkk..",".krrkkrrk.","krrrkkrrrk","krrrkkrrrk",".krrkkrrk.","k.k....k.k"];
+const CAT2 = [...CAT.slice(0,13), "..kwwkkkkkkwwk.."];
+const cv = $("#run"), cx = cv.getContext("2d"), S = 3, CW = 48, CH = 42, BW = 30, BH = 24;
+let W = 0, H = 0, G = 0, mode = "idle", h = 0, vh = 0, obs = [], speed = 0, score = 0, best = 0, t = 0, next = 0, last = 0, raf = 0;
+try { best = +localStorage.getItem("catBest") || 0; } catch {}
+const catX = () => Math.min(80, W * .08 + 16);
+const pad = n => String(Math.floor(n)).padStart(5, "0");
+function sprite(map, x, y){ map.forEach((r, j) => { for (let i = 0; i < r.length; i++) { const c = PAL[r[i]]; if (c) { cx.fillStyle = c; cx.fillRect(x + i*S, y + j*S, S, S); } } }); }
+function size(){ const d = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W*d); cv.height = Math.round(H*d); cx.setTransform(d,0,0,d,0,0); G = H - 16; draw(); }
+function start(){ mode = "run"; h = 0; vh = 0; obs = []; speed = 340; score = 0; t = 0; next = W * .5; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(step); }
+function jump(){ if (mode !== "run") start(); if (h === 0) vh = 640; }
+function over(){ mode = "over"; if (score > best) { best = Math.floor(score); try { localStorage.setItem("catBest", best); } catch {} } }
+function step(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+  speed = Math.min(780, speed + 9*dt); score += dt * speed / 30;
+  vh -= 2100*dt; h = Math.max(0, h + vh*dt); if (h === 0 && vh < 0) vh = 0;
+  next -= speed*dt;
+  if (next <= 0) { const n = score > 60 && Math.random() < .28 ? 2 : 1; for (let k = 0; k < n; k++) obs.push(W + k*(BW + 4)); next = 260 + Math.random()*300 + speed*.35; }
+  obs = obs.map(x => x - speed*dt).filter(x => x > -BW*2);
+  const a = catX() + 8, b = catX() + CW - 8, foot = G - h;
+  for (const x of obs) if (b > x + 4 && a < x + BW - 4 && foot > G - BH + 4) { over(); break; }
+  draw();
+  if (mode === "run") raf = requestAnimationFrame(step);
+}
+function fit(msg, y, max){ let fs = max; do { cx.font = `700 ${fs}px "Pixelify Sans", monospace`; } while (cx.measureText(msg).width > W - 24 && --fs > 11); cx.fillText(msg, W/2, y); }
+function draw(){
+  if (!W) return;
+  const ink = getComputedStyle(document.body).color, L = T[lang];
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = ink; cx.fillRect(0, G, W, 3);
+  const off = (t*speed) % 56;
+  for (let x = -off; x < W; x += 56) { cx.fillRect(x + 8, G + 8, 6, 3); cx.fillRect(x + 34, G + 11, 3, 3); }
+  obs.forEach(x => sprite(BUG, Math.round(x), G - BH));
+  sprite(mode === "run" && h === 0 && Math.floor(t*10) % 2 ? CAT2 : CAT, catX(), Math.round(G - h - CH));
+  cx.fillStyle = ink; cx.textBaseline = "top"; cx.textAlign = "right";
+  cx.font = `700 17px "Pixelify Sans", monospace`;
+  cx.fillText(`${L.gBest} ${pad(best)}   ${L.gScore} ${pad(score)}`, W - 4, 4);
+  cx.textAlign = "center";
+  if (mode === "idle") fit(L.gStart, H*.36, 20);
+  if (mode === "over") { fit(L.gOver, H*.26, 20); fit(L.gAgain, H*.26 + 28, 16); }
+}
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space" && e.code !== "ArrowUp") return;
+  const a = document.activeElement;
+  if (a && a !== cv && a !== document.body && a.matches("input,textarea,select,button,a,[contenteditable]")) return;
+  const r = cv.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  e.preventDefault(); if (!e.repeat) jump();
+});
+cv.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
+const runRO = new ResizeObserver(size); runRO.observe(cv);
+const themeMO = new MutationObserver(draw); themeMO.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+if (document.fonts) document.fonts.ready.then(draw);
+
+/* day / night theme */
+const SUN = '<path fill="currentColor" d="M3 0h2v1H3zM3 7h2v1H3zM0 3h1v2H0zM7 3h1v2H7zM1 1h1v1H1zM6 1h1v1H6zM1 6h1v1H1zM6 6h1v1H6zM2 2h4v4H2z"/>';
+const MOON = '<path fill="currentColor" d="M3 0h3v1H3zM2 1h2v1H2zM1 2h2v4H1zM2 6h2v1H2zM3 7h3v1H3zM5 6h2v1H5zM6 5h2v1H6z"/>';
+let theme = null;
+try { theme = localStorage.getItem("theme"); } catch {}
+if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function applyTheme(t){
+  theme = t; document.documentElement.dataset.theme = t;
+  const label = t === "dark" ? T[lang].toDay : T[lang].toNight;
+  $("#themeIcon").innerHTML = t === "dark" ? SUN : MOON;
+  $("#themeBtn").setAttribute("aria-label", label); $("#themeBtn").title = label;
+}
+$("#themeBtn").addEventListener("click", () => {
+  applyTheme(theme === "dark" ? "light" : "dark");
+  try { localStorage.setItem("theme", theme); } catch {}
+});
+
+/* language */
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(e => { const k = e.dataset.t; e.textContent = l==="nl" && T.nl[k] ? T.nl[k] : EN[k]; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===l));
+  try { localStorage.setItem("lang", l); } catch {}
+  edited = false; renderOpts(); update(); applyTheme(theme); draw();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = "en"; try { saved = localStorage.getItem("lang") || (navigator.language.startsWith("nl") ? "nl" : "en"); } catch {}
+setLang(saved);
+}
+</script>
+</body>
+</html>
