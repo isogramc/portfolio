@@ -199,6 +199,23 @@ textarea{width:100%;font:16px/1.5 Onest,sans-serif;color:var(--ink);background:v
 .mp .k em{position:absolute;top:6px;right:6px;z-index:1;font:700 9px/1 ui-monospace,Menlo,monospace;font-style:normal;text-transform:uppercase;background:#2338e0;color:#f4efe6;padding:3px 5px}
 .mp .k1 em{background:#161616}
 .mp .stk{position:absolute;right:7%;top:15%;width:72px;height:72px;border-radius:50%;background:#ff4f8b;border:2px solid #161616;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:700 10px/1.2 ui-monospace,Menlo,monospace}
+/* Maison Intrigue illustration */
+.mi{background:#0f3b2e;color:#f6f1e7;font-family:Onest,sans-serif}
+.mi .nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(201,169,110,.35);font:500 13px/1 Georgia,"Times New Roman",serif;letter-spacing:.14em}
+.mi .nav span{font:700 10px/1 Onest,sans-serif;letter-spacing:.04em;background:#c9a96e;color:#111;padding:5px 11px;border-radius:99px}
+.mi .ey{position:absolute;left:7%;top:20%;margin:0;font:700 9px/1 Onest,sans-serif;letter-spacing:.22em;color:#c9a96e;text-transform:uppercase}
+.mi h4{position:absolute;left:7%;top:27%;width:50%;margin:0;font:400 clamp(19px,2.6vw,30px)/1 Georgia,"Times New Roman",serif}
+.mi h4 em{display:block;color:#c9a96e}
+.mi .cal{position:absolute;right:6%;top:20%;width:36%;background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.15);border-radius:12px;padding:8px}
+.mi .cal p{margin:0 0 6px;font:400 13px/1 Georgia,serif}
+.mi .cal div{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mi .cal i{aspect-ratio:1;border-radius:4px;background:rgba(201,169,110,.25)}
+.mi .cal i.x{background:rgba(246,241,231,.07)}
+.mi .cal i.on{background:#c9a96e;box-shadow:0 0 0 2px #f6f1e7}
+.mi .pay{position:absolute;left:7%;bottom:9%;display:flex;align-items:center;gap:10px;background:#111;border-radius:99px;padding:6px 6px 6px 14px;font-size:11px;color:rgba(246,241,231,.75)}
+.mi .pay b{background:#c9a96e;color:#111;padding:6px 12px;border-radius:99px;font-weight:700}
+.mi .badge{position:absolute;right:6%;bottom:9%;border:1px solid #c9a96e;color:#c9a96e;font:700 10px/1 Onest,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+@media(max-width:560px){.mi .ey,.mi .badge{display:none}.mi h4{top:20%;width:52%}.mi .cal{top:18%}.mi .pay{bottom:8%}}
 </style>
 <section class="work" id="work">
   <div class="wrap">
@@ -284,6 +301,24 @@ textarea{width:100%;font:16px/1.5 Onest,sans-serif;color:var(--ink);background:v
         <div class="links">
           <a class="btn" href="#" data-link="misprintBuy" data-t="mpBuy">Get the theme on Gumroad</a>
         </div>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="shot mi" role="img" aria-label="Illustration of the Maison Intrigue booking site">
+        <div class="nav">MAISON INTRIGUE<span>Book</span></div>
+        <p class="ey" data-t="miEy">Bespoke corporate events</p>
+        <h4>Extraordinary evenings, <em>impeccably staged.</em></h4>
+        <div class="cal"><p data-t="miMonth">January</p><div><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="pay"><span data-t="miPay">Reserve with deposit</span><b>£500</b></div>
+        <div class="badge" data-t="miBadge">Launching soon</div>
+      </div>
+      <div>
+        <h3>Maison Intrigue</h3>
+        <p data-t="miP1">A booking site for a luxury corporate events brand. Clients explore signature experiences and exclusive venues, pick an open date on a live availability calendar and hold it with a card deposit through Stripe. I rebranded it from a casual party-games site, rebuilt the interface, and hardened the API so customer data stays private.</p>
+        <dl>
+          <dt data-t="did">What I did</dt><dd data-t="miDid">Rebrand and interface design, booking calendar, Stripe deposits, API security review, dependency upgrades</dd>
+          <dt data-t="stack">Built with</dt><dd><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Stripe</li></ul></dd>
+        </dl>
       </div>
     </article>
     <p class="note" data-t="illus">Project pictures are illustrations. Live links open the real thing.</p>
@@ -439,6 +474,9 @@ const T = {
     mpP1:"Een Shopify-thema voor kunstenaars en makers, in de stijl van een tweekleurige risoprint. Stempels laten kopers zien hoe zeldzaam elk stuk is, een aftelklok bouwt spanning op voor de volgende release en makers zetten bij elk stuk een persoonlijke notitie. Verkopers stellen alles zelf in via de thema-editor van Shopify, zonder code.",
     mpDid:"Visueel ontwerp, thema-ontwikkeling, winkelwagen en zoeken, documentatie, verkooppagina op Gumroad",
     mpBuy:"Bekijk het thema op Gumroad",
+    miEy:"Exclusieve bedrijfsevenementen", miMonth:"Januari", miPay:"Reserveer met aanbetaling", miBadge:"Binnenkort live",
+    miP1:"Een boekingssite voor een luxe merk in bedrijfsevenementen. Klanten ontdekken exclusieve belevingen en locaties, kiezen een vrije datum in een live beschikbaarheidskalender en leggen die vast met een aanbetaling per kaart via Stripe. Ik gaf de site een nieuwe merkidentiteit (eerst was het een luchtige partygames-site), bouwde de interface opnieuw en beveiligde de API zodat klantgegevens privé blijven.",
+    miDid:"Nieuwe merkidentiteit en interfaceontwerp, boekingskalender, aanbetalingen via Stripe, beveiligingscontrole van de API, updates van alle pakketten",
     illus:"De projectafbeeldingen zijn illustraties. De live links openen het echte werk.",
     sTitle:"Wat ik voor je kan bouwen",
     s1h:"Webapps", s1p:"Boekingssystemen, dashboards, klantportalen. Alles met accounts, data en een login.",
