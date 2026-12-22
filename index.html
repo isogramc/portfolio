@@ -310,15 +310,18 @@ textarea{width:100%;font:16px/1.5 Onest,sans-serif;color:var(--ink);background:v
         <h4>Extraordinary evenings, <em>impeccably staged.</em></h4>
         <div class="cal"><p data-t="miMonth">January</p><div><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="pay"><span data-t="miPay">Reserve with deposit</span><b>£500</b></div>
-        <div class="badge" data-t="miBadge">Launching soon</div>
+        <div class="badge" data-t="miBadge">Live preview</div>
       </div>
       <div>
         <h3>Maison Intrigue</h3>
-        <p data-t="miP1">A booking site for a luxury corporate events brand. Clients explore signature experiences and exclusive venues, pick an open date on a live availability calendar and hold it with a card deposit through Stripe. I rebranded it from a casual party-games site, rebuilt the interface, and hardened the API so customer data stays private.</p>
+        <p data-t="miP1">A complete platform for a luxury corporate events brand. Clients pick an open date on a live calendar and hold it with a card deposit, then hand over their guest list through a private link. Planners run each event from a back office: guest lists, invitations, staff rotas and check-in at the door. Guests get a personal portal with their RSVP, the programme, a live lounge chat and, at mystery evenings, a secret character, timed clues and a final vote. I rebranded it from a casual party-games site, rebuilt the front end and back end, and hardened the security.</p>
         <dl>
-          <dt data-t="did">What I did</dt><dd data-t="miDid">Rebrand and interface design, booking calendar, Stripe deposits, API security review, dependency upgrades</dd>
-          <dt data-t="stack">Built with</dt><dd><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Stripe</li></ul></dd>
+          <dt data-t="did">What I did</dt><dd data-t="miDid">Rebrand and interface design, booking and Stripe deposits, client and guest portals, back office with staff roles, invitation emails, live chat, mystery game, security review</dd>
+          <dt data-t="stack">Built with</dt><dd><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Stripe</li><li>Brevo</li><li>Cloudflare Pages</li></ul></dd>
         </dl>
+        <div class="links">
+          <a class="btn" href="#" data-link="miLive" data-t="miSee">See the site</a>
+        </div>
       </div>
     </article>
     <p class="note" data-t="illus">Project pictures are illustrations. Live links open the real thing.</p>
@@ -430,6 +433,7 @@ const CONFIG = {
     catLive: "https://isogramc.github.io/pixelcat/", catCode: "https://github.com/isogramc/pixelcat",
     saffronLive: "https://saffron-nd-salt.netlify.app",
     misprintBuy: "https://moosie1.gumroad.com/l/misprint",
+    miLive: "https://maison-intrigue.pages.dev",
     github: "https://github.com/isogramc"
   }
 };
@@ -474,9 +478,9 @@ const T = {
     mpP1:"Een Shopify-thema voor kunstenaars en makers, in de stijl van een tweekleurige risoprint. Stempels laten kopers zien hoe zeldzaam elk stuk is, een aftelklok bouwt spanning op voor de volgende release en makers zetten bij elk stuk een persoonlijke notitie. Verkopers stellen alles zelf in via de thema-editor van Shopify, zonder code.",
     mpDid:"Visueel ontwerp, thema-ontwikkeling, winkelwagen en zoeken, documentatie, verkooppagina op Gumroad",
     mpBuy:"Bekijk het thema op Gumroad",
-    miEy:"Exclusieve bedrijfsevenementen", miMonth:"Januari", miPay:"Reserveer met aanbetaling", miBadge:"Binnenkort live",
-    miP1:"Een boekingssite voor een luxe merk in bedrijfsevenementen. Klanten ontdekken exclusieve belevingen en locaties, kiezen een vrije datum in een live beschikbaarheidskalender en leggen die vast met een aanbetaling per kaart via Stripe. Ik gaf de site een nieuwe merkidentiteit (eerst was het een luchtige partygames-site), bouwde de interface opnieuw en beveiligde de API zodat klantgegevens privé blijven.",
-    miDid:"Nieuwe merkidentiteit en interfaceontwerp, boekingskalender, aanbetalingen via Stripe, beveiligingscontrole van de API, updates van alle pakketten",
+    miEy:"Exclusieve bedrijfsevenementen", miMonth:"Januari", miPay:"Reserveer met aanbetaling", miBadge:"Live preview", miSee:"Bekijk de site",
+    miP1:"Een compleet platform voor een luxe merk in bedrijfsevenementen. Klanten kiezen een vrije datum in een live kalender, leggen die vast met een aanbetaling per kaart en geven hun gastenlijst door via een persoonlijke link. Planners regelen elk evenement vanuit een backoffice: gastenlijsten, uitnodigingen, personeelsplanning en inchecken bij de deur. Gasten krijgen een eigen portaal met hun RSVP, het programma, een live chat en, bij moordmysterie-avonden, een geheim personage, getimede aanwijzingen en een eindstemming. Ik gaf de site een nieuwe merkidentiteit (eerst was het een luchtige partygames-site), bouwde de front-end en back-end opnieuw en verbeterde de beveiliging.",
+    miDid:"Nieuwe merkidentiteit en interfaceontwerp, boekingen en aanbetalingen via Stripe, klant- en gastenportaal, backoffice met personeelsrollen, uitnodigingsmails, live chat, moordmysteriespel, beveiligingscontrole",
     illus:"De projectafbeeldingen zijn illustraties. De live links openen het echte werk.",
     sTitle:"Wat ik voor je kan bouwen",
     s1h:"Webapps", s1p:"Boekingssystemen, dashboards, klantportalen. Alles met accounts, data en een login.",
